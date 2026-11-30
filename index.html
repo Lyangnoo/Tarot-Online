@@ -393,9 +393,9 @@
 
     <!-- 내담자 전용 로비 (기본 화면) -->
     <div id="client-lobby-box" class="lobby-box">
-      <h3>✨ 내담자 입장</h3>
+      <h3>✨ 타로방 입장</h3>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">
-        상담사에게 안내받은 6자리 방 코드를 입력하세요.
+        안내받은 6자리 방 코드를 입력하세요.
       </p>
       <div class="row-gap">
         <input type="text" id="input-room-code" placeholder="방 코드 6자리 입력" maxlength="6" style="text-transform:uppercase;" />
@@ -464,7 +464,7 @@
           <div id="spread-grid" class="spread-grid"></div>
 
           <div id="extra-cards-section" class="extra-cards-section">
-            <div style="font-size:13px; color:var(--accent-gold); font-weight:700;">✨ 추가 조언 카드</div>
+            <div id="extra-cards-title" style="font-size:13px; color:var(--accent-gold); font-weight:700;">✨ 추가 조언 카드</div>
             <div id="extra-cards-row" class="extra-cards-row"></div>
           </div>
         </section>
@@ -570,7 +570,7 @@
     ];
 
     // =========================================================================
-    // 3. 6가지 스프레드 정의
+    // 3. 6가지 스프레드 정의 (의미 라벨은 상담사 화면에만 표시)
     // =========================================================================
     const SPREADS = {
       celtic: {
@@ -801,7 +801,6 @@
       subscribeChat(roomCode);
     }
 
-    // 내담자 전용 링크 + 방 코드 복사
     document.getElementById('btn-copy-invite').addEventListener('click', () => {
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const clientUrl = `${baseUrl}?role=client&room=${currentRoomId}`;
@@ -813,7 +812,6 @@
       });
     });
 
-    // 상담 종료 (방 영구 폐쇄 + 상담사 전용 로그 저장)
     document.getElementById('btn-close-room').addEventListener('click', async () => {
       if (currentRole !== 'master' || !ensureDbReady()) return;
       if (!confirm("상담을 종료하고 방을 영구 폐쇄하시겠습니까?\n내담자는 즉시 퇴장되며 결과는 상담사 전용 로그에 저장됩니다.")) return;
@@ -985,7 +983,7 @@
     });
 
     // =========================================================================
-    // 7. 실시간 구독 및 렌더링
+    // 7. 실시간 구독 및 렌더링 (카드 위치별 의미는 상담사에게만 노출)
     // =========================================================================
     function subscribeRoom(roomCode) {
       roomUnsubscribe = db.collection('tarot_rooms').doc(roomCode).onSnapshot(snap => {
@@ -1006,6 +1004,7 @@
       const guideText = document.getElementById('deck-guide-text');
       const pickCounter = document.getElementById('pick-counter');
       const btnExtra = document.getElementById('btn-extra-card');
+      const isMaster = currentRole === 'master';
 
       if (!data.spreadKey) {
         deckFan.innerHTML = "";
@@ -1020,13 +1019,15 @@
       const totalNeeded = spread.slots.length;
       const isComplete = picked.length >= totalNeeded;
 
-      document.getElementById('current-spread-name').textContent = spread.title;
-      document.getElementById('current-spread-desc').textContent = spread.desc;
+      document.getElementById('current-spread-name').textContent = isMaster ? spread.title : "타로 카드 펼치기";
+      document.getElementById('current-spread-desc').textContent = isMaster
+        ? spread.desc
+        : "마음이 가는 카드를 차례대로 선택해 주세요.";
       pickCounter.textContent = `${picked.length} / ${totalNeeded}장 선택됨`;
       btnExtra.disabled = !isComplete;
 
       if (isComplete) {
-        guideText.textContent = "✨ 모든 카드 선택이 완료되었습니다. 아래 펼쳐진 카드를 보며 상담을 진행합니다.";
+        guideText.textContent = "✨ 카드 선택이 완료되었습니다. 상담사와 함께 리딩을 진행합니다.";
       } else {
         guideText.textContent = currentRole === 'client'
           ? `👇 아래 78장 중 끌리는 카드 ${totalNeeded - picked.length}장을 더 터치해 주세요.`
@@ -1057,9 +1058,13 @@
           slotDiv.style.marginTop = "22px";
         }
 
-        const labelDiv = document.createElement('div');
-        labelDiv.className = 'slot-label';
-        labelDiv.innerHTML = `<strong>${slot.label}</strong>`;
+        // 카드 위치별 의미 라벨은 상담사(master)에게만 표시
+        if (isMaster) {
+          const labelDiv = document.createElement('div');
+          labelDiv.className = 'slot-label';
+          labelDiv.innerHTML = `<strong>${slot.label}</strong>`;
+          slotDiv.appendChild(labelDiv);
+        }
 
         const frameDiv = document.createElement('div');
         frameDiv.className = 'card-frame';
@@ -1076,26 +1081,27 @@
           frameDiv.innerHTML = `<img src="720px/${cardInfo.file}" alt="${cardInfo.name}" />`;
           nameTag.textContent = `${cardInfo.name}${pickedCard.reversed ? ' (역)' : ''}`;
         } else {
-          frameDiv.innerHTML = `<span style="color:var(--text-sub); font-size:13px;">${slot.idx}</span>`;
+          frameDiv.innerHTML = `<span style="color:var(--text-sub); font-size:13px;">${isMaster ? slot.idx : ''}</span>`;
         }
 
-        slotDiv.appendChild(labelDiv);
         slotDiv.appendChild(frameDiv);
         slotDiv.appendChild(nameTag);
         spreadGrid.appendChild(slotDiv);
       });
 
       const extraSection = document.getElementById('extra-cards-section');
+      const extraTitle = document.getElementById('extra-cards-title');
       const extraRow = document.getElementById('extra-cards-row');
       if (extras.length > 0) {
         extraSection.classList.add('active');
+        extraTitle.style.display = isMaster ? 'block' : 'none';
         extraRow.innerHTML = "";
         extras.forEach((ext, i) => {
           const cardInfo = TAROT_DECK[ext.cardIdx];
           const slotDiv = document.createElement('div');
           slotDiv.className = 'card-slot';
           slotDiv.innerHTML = `
-            <div class="slot-label"><strong>추가 카드 ${i + 1}</strong></div>
+            ${isMaster ? `<div class="slot-label"><strong>추가 카드 ${i + 1}</strong></div>` : ''}
             <div class="card-frame filled ${ext.reversed ? 'reversed' : ''}">
               <img src="720px/${cardInfo.file}" alt="${cardInfo.name}" />
             </div>
