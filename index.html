@@ -786,12 +786,12 @@
 
       const badge = document.getElementById('role-badge');
       if (role === 'master') {
-        badge.textContent = "🔮 타로 마스터";
+        badge.textContent = "🔮 달냥타로";
         badge.className = "badge badge-master";
         document.getElementById('master-controls').style.display = 'flex';
         document.getElementById('btn-copy-invite').style.display = 'inline-block';
       } else {
-        badge.textContent = "✨ 내담자";
+        badge.textContent = "✨ 별님";
         badge.className = "badge badge-client";
         document.getElementById('master-controls').style.display = 'none';
         document.getElementById('btn-copy-invite').style.display = 'none';
@@ -922,7 +922,7 @@
 
         await roomRef.collection('messages').add({
           sender: 'system',
-          text: `🔮 [${SPREADS[spreadKey].title}] 스프레드가 시작되었습니다. 내담자님, 위의 뒷면 카드 중 끌리는 카드를 차례대로 터치해 주세요.`,
+          text: `🔮 [${SPREADS[spreadKey].title}] 스프레드가 시작되었습니다. 별님, 위의 뒷면 카드 중 끌리는 카드를 차례대로 터치해 주세요.`,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (err) {
@@ -1031,7 +1031,7 @@
       } else {
         guideText.textContent = currentRole === 'client'
           ? `👇 아래 78장 중 끌리는 카드 ${totalNeeded - picked.length}장을 더 터치해 주세요.`
-          : `⏳ 내담자가 카드를 선택하고 있습니다... (${picked.length}/${totalNeeded}장)`;
+          : `⏳ 별님께서 카드를 선택하고 있습니다... (${picked.length}/${totalNeeded}장)`;
       }
 
       const pickedPositions = new Set(picked.map(p => p.deckPos));
@@ -1132,7 +1132,7 @@
               div.textContent = m.text;
             } else {
               div.className = `msg ${m.sender === 'master' ? 'msg-master' : 'msg-client'}`;
-              const senderLabel = m.sender === 'master' ? '🔮 타로 마스터' : '✨ 내담자';
+              const senderLabel = m.sender === 'master' ? '🔮 타로 마스터' : '✨ 별님';
               div.innerHTML = `<span class="msg-sender">${senderLabel}</span>${escapeHtml(m.text)}`;
             }
             chatBox.appendChild(div);
