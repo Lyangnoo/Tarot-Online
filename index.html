@@ -141,7 +141,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
@@ -151,6 +151,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 12px;
@@ -164,16 +166,59 @@
       font-size: 13px;
       line-height: 1.6;
     }
+    .log-summary-clickable {
+      cursor: pointer;
+    }
+    .log-summary-clickable:hover {
+      opacity: 0.92;
+    }
+    .log-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+    .log-actions button {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .log-chat-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #141826;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 12.5px;
+    }
+    .log-chat-box.open {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-chat-line {
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .log-chat-line.sys { color: var(--accent-gold); font-size: 11.5px; }
+    .log-chat-line.master { color: #e2e8f0; }
+    .log-chat-line.client { color: #93c5fd; }
 
-    /* 메인 상담실 */
+    /* 메인 상담실: PC에서는 뷰포트 고정 + 내부 독립 스크롤 */
     #room-screen {
       display: none;
       flex: 1;
       flex-direction: column;
       height: 100vh;
+      max-height: 100vh;
       overflow: hidden;
     }
     header.room-header {
+      flex-shrink: 0;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
@@ -194,10 +239,16 @@
     .badge-client { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #60a5fa; }
     .room-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .workspace { display: flex; flex: 1; overflow: hidden; }
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
 
     .board-area {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -207,6 +258,7 @@
     }
 
     .deck-drawer {
+      flex-shrink: 0;
       background: rgba(25, 28, 43, 0.9);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -349,21 +401,31 @@
       width: 100%;
     }
 
+    /* 채팅 영역: 전체 높이를 늘리지 않고 내부만 독립 스크롤 */
     .chat-area {
-      width: 340px;
+      width: 350px;
+      flex-shrink: 0;
+      height: 100%;
+      min-height: 0;
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .chat-header {
+      flex-shrink: 0;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
       font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .chat-messages {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       padding: 14px;
       display: flex;
@@ -400,17 +462,27 @@
     }
     .msg-sender { font-size: 11px; opacity: 0.75; margin-bottom: 3px; display: block; }
     .chat-input-box {
+      flex-shrink: 0;
       padding: 12px;
       border-top: 1px solid var(--border);
+      background: var(--bg-panel);
       display: flex;
       gap: 8px;
     }
-    .chat-input-box input { flex: 1; }
+    .chat-input-box input { flex: 1; min-width: 0; }
 
+    /* 모바일 세로 화면 대응 */
     @media (max-width: 900px) {
-      #room-screen { height: auto; min-height: 100vh; overflow: visible; }
+      #room-screen { height: auto; max-height: none; min-height: 100vh; overflow: visible; }
       .workspace { flex-direction: column; overflow: visible; }
-      .chat-area { width: 100%; height: 380px; border-left: none; border-top: 1px solid var(--border); }
+      .board-area { overflow-y: visible; }
+      .chat-area {
+        width: 100%;
+        height: 380px;
+        max-height: 380px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
       .card-slot { width: 84px; }
       .card-frame { width: 72px; height: 122px; }
     }
@@ -427,7 +499,7 @@
 
     <!-- 상담사 전용 로비 -->
     <div id="master-lobby-box" class="lobby-box" style="display:none;">
-      <h3>🔮 타로 마스터 전용 메뉴</h3>
+      <h3>🔮 달냥타로 전용 메뉴</h3>
       <p style="font-size:13px; color:var(--text-sub);">
         마스터 키를 입력해 새 상담방을 개설하거나, 현재 진행 중인 방에 다시 입장할 수 있습니다.
       </p>
@@ -455,7 +527,7 @@
       </div>
     </div>
 
-    <!-- 내담자 전용 로비 -->
+    <!-- 별님 전용 로비 -->
     <div id="client-lobby-box" class="lobby-box">
       <h3>✨ 별님 입장</h3>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">
@@ -473,7 +545,10 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3>📜 상담사 전용 타로 결과 로그</h3>
-        <button id="btn-close-logs" class="btn-outline" style="padding:6px 12px;">닫기</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-delete-all-logs" class="btn-danger" style="padding:6px 12px; font-size:12px;">전체 삭제</button>
+          <button id="btn-close-logs" class="btn-outline" style="padding:6px 12px;">닫기</button>
+        </div>
       </div>
       <div id="log-list-container" class="log-list"></div>
     </div>
@@ -485,7 +560,7 @@
       <div class="room-info">
         <span id="role-badge" class="badge"></span>
         <span>방 코드: <strong id="display-room-code" style="color:var(--accent-gold); font-size:16px; letter-spacing:1px;"></strong></span>
-        <button id="btn-copy-invite" class="btn-outline" style="padding:5px 10px; font-size:12px; display:none;">내담자 링크 복사</button>
+        <button id="btn-copy-invite" class="btn-outline" style="padding:5px 10px; font-size:12px; display:none;">별님 링크 복사</button>
         <button id="btn-back-lobby" class="btn-outline" style="padding:5px 10px; font-size:12px; display:none;">방 목록으로</button>
       </div>
 
@@ -538,6 +613,7 @@
       <aside class="chat-area">
         <div class="chat-header">
           <span>💬 실시간 상담 채팅</span>
+          <button id="btn-scroll-bottom" class="btn-outline" style="padding:3px 8px; font-size:11px; display:none;">최신 대화 ↓</button>
         </div>
         <div id="chat-messages" class="chat-messages"></div>
         <form id="chat-form" class="chat-input-box">
@@ -564,7 +640,6 @@
       appId: "1:579202951964:web:cb53b199b1b8c47b59a8d9"
     };
 
-    // 타로 마스터 방 생성 시 필요한 지정 마스터 키 (원하는 비밀번호/키로 변경하세요)
     const MASTER_ACCESS_KEY = "mooncattarot";
 
     let db = null;
@@ -733,7 +808,7 @@
     };
 
     // =========================================================================
-    // 4. 세션 보존 및 화면 분리 (?role=master vs 내담자 전용)
+    // 4. 세션 보존 및 화면 분리 (?role=master vs 별님 전용)
     // =========================================================================
     const SESSION_ROOM_KEY = 'tarot_active_room';
     const SESSION_ROLE_KEY = 'tarot_active_role';
@@ -748,7 +823,7 @@
     }
 
     if (isMasterEntry) {
-      document.getElementById('lobby-main-title').textContent = "타로 마스터 전용 스튜디오";
+      document.getElementById('lobby-main-title').textContent = "달냥타로 전용 스튜디오";
       document.getElementById('lobby-sub-title').textContent = "마스터 키 인증 후 방을 생성하거나 진행 중인 상담방에 재입장하세요.";
       document.getElementById('master-lobby-box').style.display = 'block';
       document.getElementById('client-lobby-box').style.display = 'none';
@@ -769,6 +844,8 @@
     let activeRoomsUnsubscribe = null;
     let latestRoomData = null;
     let isPickingLock = false;
+    let isNearBottom = true;
+    let cachedLogs = [];
 
     const OPENING_MENT =
       "타로는 정해진 운명이 아니라 현재 흐름 속 '가능성'을 보는 도구입니다. " +
@@ -867,7 +944,7 @@
     });
 
     // =========================================================================
-    // 6. 방 생성 (마스터 키 검증) / 입장 / 영구 폐쇄 / 로그 조회
+    // 6. 방 생성 / 입장 / 영구 폐쇄 (채팅 포함 로그 저장) / 로그 관리
     // =========================================================================
     document.getElementById('btn-create-room').addEventListener('click', async () => {
       if (!ensureDbReady()) return;
@@ -939,6 +1016,7 @@
     function enterRoom(roomCode, role) {
       currentRoomId = roomCode;
       currentRole = role;
+      isNearBottom = true;
 
       sessionStorage.setItem(SESSION_ROOM_KEY, roomCode);
       sessionStorage.setItem(SESSION_ROLE_KEY, role);
@@ -966,7 +1044,6 @@
       subscribeChat(roomCode);
     }
 
-    // 상담사 방 목록으로 돌아가기 (방 폐쇄 아님, 세션만 로비로 전환)
     document.getElementById('btn-back-lobby').addEventListener('click', () => {
       if (currentRole !== 'master') return;
       if (roomUnsubscribe) roomUnsubscribe();
@@ -988,9 +1065,9 @@
       const clientUrl = `${baseUrl}?role=client&room=${currentRoomId}`;
       const copyText = `[온라인 타로 상담실 입장 안내]\n입장 링크: ${clientUrl}\n방 코드: ${currentRoomId}`;
       navigator.clipboard.writeText(copyText).then(() => {
-        alert("내담자 전용 링크와 방 코드가 복사되었습니다!");
+        alert("별님 전용 링크와 방 코드가 복사되었습니다!");
       }).catch(() => {
-        prompt("아래 내용을 복사해 내담자에게 전달하세요:", copyText);
+        prompt("아래 내용을 복사해 별님에게 전달하세요:", copyText);
       });
     });
 
@@ -1004,37 +1081,53 @@
           if (snap.exists) targetData = snap.data();
         }
 
+        // 채팅 내역 수집 (시간순 정렬)
+        const msgsSnap = await roomRef.collection('messages').orderBy('createdAt', 'asc').get();
+        const savedChats = [];
+        msgsSnap.forEach(doc => {
+          const m = doc.data();
+          savedChats.push({
+            sender: m.sender || 'system',
+            text: m.text || ''
+          });
+        });
+
+        const spreadTitle = (targetData && targetData.spreadKey && SPREADS[targetData.spreadKey])
+          ? SPREADS[targetData.spreadKey].title
+          : "스프레드 미선택";
+
+        const summaryCards = [];
         if (targetData && targetData.spreadKey && SPREADS[targetData.spreadKey]) {
           const spreadInfo = SPREADS[targetData.spreadKey];
-          const summaryCards = (targetData.pickedSlots || []).map((p, idx) => {
+          (targetData.pickedSlots || []).forEach((p, idx) => {
             const cardObj = TAROT_DECK[p.cardIdx];
             const slotLabel = spreadInfo.slots[idx]?.label || `${idx + 1}번`;
-            return `${slotLabel}: ${cardObj.name}${p.reversed ? ' (역방향)' : ''}`;
+            summaryCards.push(`${slotLabel}: ${cardObj.name}${p.reversed ? ' (역방향)' : ''}`);
           });
-          const extraSummary = (targetData.extraCards || []).map((e, idx) => {
+          (targetData.extraCards || []).forEach((e, idx) => {
             const cardObj = TAROT_DECK[e.cardIdx];
-            return `추가카드 ${idx + 1}: ${cardObj.name}${e.reversed ? ' (역방향)' : ''}`;
-          });
-
-          await db.collection('master_tarot_logs').add({
-            roomCode,
-            closedAt: new Date().toLocaleString('ko-KR'),
-            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-            spreadTitle: spreadInfo.title,
-            cards: [...summaryCards, ...extraSummary]
+            summaryCards.push(`추가카드 ${idx + 1}: ${cardObj.name}${e.reversed ? ' (역방향)' : ''}`);
           });
         }
 
+        await db.collection('master_tarot_logs').add({
+          roomCode,
+          closedAt: new Date().toLocaleString('ko-KR'),
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+          spreadTitle,
+          cards: summaryCards,
+          chatMessages: savedChats
+        });
+
         await roomRef.update({ status: 'closed' });
 
-        const msgs = await roomRef.collection('messages').get();
         const batch = db.batch();
-        msgs.forEach(doc => batch.delete(doc.ref));
+        msgsSnap.forEach(doc => batch.delete(doc.ref));
         batch.delete(roomRef);
         await batch.commit();
 
         if (exitCurrentView) {
-          cleanupAndExit("상담이 종료되어 방이 영구 폐쇄되었습니다. 결과는 상담사 로그에 저장되었습니다.");
+          cleanupAndExit("상담이 종료되어 방이 영구 폐쇄되었습니다.\n카드 결과와 채팅 내역이 상담사 로그에 저장되었습니다.");
         }
       } catch (err) {
         alert("방 종료 처리 중 오류:\n" + err.message);
@@ -1043,7 +1136,7 @@
 
     document.getElementById('btn-close-room').addEventListener('click', async () => {
       if (currentRole !== 'master' || !currentRoomId) return;
-      if (!confirm("상담을 종료하고 방을 영구 폐쇄하시겠습니까?\n내담자는 즉시 퇴장되며 결과는 상담사 전용 로그에 저장됩니다.")) return;
+      if (!confirm("상담을 종료하고 방을 영구 폐쇄하시겠습니까?\n별님은 즉시 퇴장되며 카드·채팅 기록은 상담사 로그에 저장됩니다.")) return;
       await closeRoomByCode(currentRoomId, latestRoomData, true);
     });
 
@@ -1064,36 +1157,149 @@
       if (alertMsg) alert(alertMsg);
     }
 
-    document.getElementById('btn-open-logs').addEventListener('click', async () => {
-      if (!ensureDbReady()) return;
-      const modal = document.getElementById('log-modal');
+    // =========================================================================
+    // 7. 상담사 결과 로그: 채팅 펼치기 / .txt 다운로드 / 개별 및 전체 삭제
+    // =========================================================================
+    async function loadMasterLogs() {
       const container = document.getElementById('log-list-container');
       container.innerHTML = "<p style='color:var(--text-sub);'>기록을 불러오는 중...</p>";
-      modal.classList.add('active');
 
       try {
-        const snap = await db.collection('master_tarot_logs').orderBy('timestamp', 'desc').limit(30).get();
-        if (snap.empty) {
-          container.innerHTML = "<p style='color:var(--text-sub);'>저장된 상담 기록이 아직 없습니다.</p>";
-          return;
-        }
-        container.innerHTML = "";
-        snap.forEach(doc => {
-          const d = doc.data();
-          const div = document.createElement('div');
-          div.className = 'log-item';
-          div.innerHTML = `
-            <div style="display:flex; justify-content:space-between; color:var(--accent-gold); font-weight:700; margin-bottom:6px;">
-              <span>[${d.spreadTitle}] (방 코드: ${d.roomCode})</span>
-              <span style="font-size:12px; color:var(--text-sub);">${d.closedAt || ''}</span>
-            </div>
-            <div>${(d.cards || []).join(' / ')}</div>
-          `;
-          container.appendChild(div);
-        });
+        const snap = await db.collection('master_tarot_logs').orderBy('timestamp', 'desc').limit(50).get();
+        cachedLogs = [];
+        snap.forEach(doc => cachedLogs.push({ id: doc.id, ...doc.data() }));
+
+        renderMasterLogs();
       } catch (err) {
         container.innerHTML = `<p style="color:#f87171;">로그 조회 오류: ${err.message}</p>`;
       }
+    }
+
+    function renderMasterLogs() {
+      const container = document.getElementById('log-list-container');
+      if (!cachedLogs.length) {
+        container.innerHTML = "<p style='color:var(--text-sub);'>저장된 상담 기록이 없습니다.</p>";
+        return;
+      }
+
+      container.innerHTML = "";
+      cachedLogs.forEach((d, idx) => {
+        const chatCount = (d.chatMessages || []).length;
+        const div = document.createElement('div');
+        div.className = 'log-item';
+
+        const chatLinesHtml = chatCount
+          ? (d.chatMessages || []).map(m => {
+              const prefix = m.sender === 'master' ? '[상담사]' : m.sender === 'client' ? '[별님]' : '[안내]';
+              const cls = m.sender === 'master' ? 'master' : m.sender === 'client' ? 'client' : 'sys';
+              return `<div class="log-chat-line ${cls}"><strong>${prefix}</strong> ${escapeHtml(m.text)}</div>`;
+            }).join('')
+          : `<div style="color:var(--text-sub);">저장된 채팅 내역이 없습니다.</div>`;
+
+        div.innerHTML = `
+          <div class="log-summary-clickable" data-toggle-idx="${idx}">
+            <div style="display:flex; justify-content:space-between; color:var(--accent-gold); font-weight:700; margin-bottom:6px; gap:8px;">
+              <span>[${escapeHtml(d.spreadTitle || '상담 기록')}] (방 코드: ${escapeHtml(d.roomCode || '-')})</span>
+              <span style="font-size:12px; color:var(--text-sub);">${escapeHtml(d.closedAt || '')}</span>
+            </div>
+            <div>${(d.cards && d.cards.length) ? escapeHtml(d.cards.join(' / ')) : '<span style="color:var(--text-sub);">선택된 카드 없음</span>'}</div>
+            <div style="font-size:11.5px; color:#93c5fd; margin-top:6px;">
+              💬 클릭하여 채팅 내역 보기 (${chatCount}개 메시지)
+            </div>
+          </div>
+          <div id="log-chat-${idx}" class="log-chat-box">${chatLinesHtml}</div>
+          <div class="log-actions">
+            <button type="button" class="btn-outline btn-download-txt" data-log-idx="${idx}">채팅 .txt 다운로드</button>
+            <button type="button" class="btn-danger btn-delete-log" data-doc-id="${d.id}">기록 삭제</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll('.log-summary-clickable').forEach(el => {
+        el.addEventListener('click', () => {
+          const idx = el.getAttribute('data-toggle-idx');
+          const box = document.getElementById(`log-chat-${idx}`);
+          if (box) box.classList.toggle('open');
+        });
+      });
+
+      container.querySelectorAll('.btn-download-txt').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-log-idx'));
+          downloadLogAsTxt(cachedLogs[idx]);
+        });
+      });
+
+      container.querySelectorAll('.btn-delete-log').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const docId = btn.getAttribute('data-doc-id');
+          if (!confirm("이 상담 기록과 채팅 내역을 영구 삭제하시겠습니까?")) return;
+          try {
+            await db.collection('master_tarot_logs').doc(docId).delete();
+            cachedLogs = cachedLogs.filter(item => item.id !== docId);
+            renderMasterLogs();
+          } catch (err) {
+            alert("삭제 실패:\n" + err.message);
+          }
+        });
+      });
+    }
+
+    function downloadLogAsTxt(logData) {
+      if (!logData) return;
+      const lines = [
+        `=== 타로 상담 기록 ===`,
+        `방 코드: ${logData.roomCode || '-'}`,
+        `종료 일시: ${logData.closedAt || '-'}`,
+        `스프레드: ${logData.spreadTitle || '-'}`,
+        ``,
+        `[선택된 카드]`,
+        ...(logData.cards && logData.cards.length ? logData.cards.map(c => `- ${c}`) : ['- 없음']),
+        ``,
+        `[채팅 내역]`,
+        ...(logData.chatMessages && logData.chatMessages.length
+          ? logData.chatMessages.map(m => {
+              const who = m.sender === 'master' ? '상담사' : m.sender === 'client' ? '별님' : '시스템';
+              return `${who}: ${m.text}`;
+            })
+          : ['(채팅 내역 없음)'])
+      ];
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeDate = (logData.closedAt || 'log').replace(/[:\/\s.]/g, '');
+      a.href = url;
+      a.download = `tarot_${logData.roomCode || 'room'}_${safeDate}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-delete-all-logs').addEventListener('click', async () => {
+      if (!ensureDbReady() || !cachedLogs.length) return;
+      if (!confirm(`저장된 상담 로그 ${cachedLogs.length}건을 모두 삭제하시겠습니까?\n삭제 후에는 복구할 수 없습니다.`)) return;
+
+      try {
+        const snap = await db.collection('master_tarot_logs').get();
+        const batch = db.batch();
+        snap.forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+        cachedLogs = [];
+        renderMasterLogs();
+      } catch (err) {
+        alert("전체 삭제 실패:\n" + err.message);
+      }
+    });
+
+    document.getElementById('btn-open-logs').addEventListener('click', async () => {
+      if (!ensureDbReady()) return;
+      document.getElementById('log-modal').classList.add('active');
+      await loadMasterLogs();
     });
 
     document.getElementById('btn-close-logs').addEventListener('click', () => {
@@ -1101,7 +1307,7 @@
     });
 
     // =========================================================================
-    // 7. 스프레드 세팅, 카드 선택, [카드 추가 펼치기]
+    // 8. 스프레드 세팅, 카드 선택, [카드 추가 펼치기]
     // =========================================================================
     document.getElementById('btn-start-spread').addEventListener('click', async () => {
       if (currentRole !== 'master' || !ensureDbReady()) return;
@@ -1130,7 +1336,7 @@
     async function handlePickCard(deckPos) {
       if (isPickingLock || !latestRoomData || !latestRoomData.spreadKey || !ensureDbReady()) return;
       if (currentRole !== 'client') {
-        alert("내담자가 직접 카드를 터치하여 고르는 단계입니다.");
+        alert("별님께서 직접 카드를 터치하여 고르는 단계입니다.");
         return;
       }
 
@@ -1180,7 +1386,7 @@
     });
 
     // =========================================================================
-    // 8. 실시간 구독 및 렌더링 (완성본)
+    // 9. 실시간 구독 및 렌더링
     // =========================================================================
     function subscribeRoom(roomCode) {
       if (roomUnsubscribe) roomUnsubscribe();
@@ -1316,14 +1522,43 @@
     }
 
     // =========================================================================
-    // 9. 실시간 채팅 및 세션 초기화
+    // 10. 실시간 채팅 (독립 스크롤 + 새 메시지 자동 하단 이동)
     // =========================================================================
+    function scrollChatToBottom(smooth = false) {
+      const chatBox = document.getElementById('chat-messages');
+      if (!chatBox) return;
+      if (smooth) {
+        chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+      } else {
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+      isNearBottom = true;
+      document.getElementById('btn-scroll-bottom').style.display = 'none';
+    }
+
+    const chatBoxEl = document.getElementById('chat-messages');
+    chatBoxEl.addEventListener('scroll', () => {
+      const threshold = 70;
+      const distanceFromBottom = chatBoxEl.scrollHeight - chatBoxEl.scrollTop - chatBoxEl.clientHeight;
+      isNearBottom = distanceFromBottom <= threshold;
+      document.getElementById('btn-scroll-bottom').style.display = isNearBottom ? 'none' : 'inline-block';
+    });
+
+    document.getElementById('btn-scroll-bottom').addEventListener('click', () => {
+      scrollChatToBottom(true);
+    });
+
     function subscribeChat(roomCode) {
       if (chatUnsubscribe) chatUnsubscribe();
       const chatBox = document.getElementById('chat-messages');
+      let prevCount = 0;
+
       chatUnsubscribe = db.collection('tarot_rooms').doc(roomCode)
         .collection('messages').orderBy('createdAt', 'asc')
         .onSnapshot(snap => {
+          const hadNewMessage = snap.size > prevCount;
+          prevCount = snap.size;
+
           chatBox.innerHTML = "";
           snap.forEach(doc => {
             const m = doc.data();
@@ -1338,7 +1573,12 @@
             }
             chatBox.appendChild(div);
           });
-          chatBox.scrollTop = chatBox.scrollHeight;
+
+          if (hadNewMessage && isNearBottom) {
+            requestAnimationFrame(() => scrollChatToBottom(false));
+          } else if (hadNewMessage && !isNearBottom) {
+            document.getElementById('btn-scroll-bottom').style.display = 'inline-block';
+          }
         });
     }
 
@@ -1350,12 +1590,14 @@
       if (!text || !currentRoomId) return;
 
       input.value = "";
+      isNearBottom = true;
       try {
         await db.collection('tarot_rooms').doc(currentRoomId).collection('messages').add({
           sender: currentRole,
           text,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+        requestAnimationFrame(() => scrollChatToBottom(true));
       } catch (err) {
         alert("메시지 전송 실패:\n" + err.message);
       }
