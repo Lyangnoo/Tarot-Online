@@ -212,19 +212,17 @@
     .log-chat-line.master { color: #e2e8f0; }
     .log-chat-line.client { color: #93c5fd; }
 
-    /* 메인 상담실: PC에서는 100vh 고정 + 좌/우 각각 독립 스크롤 */
+   /* 메인 상담실: 화면 높이를 절대 넘지 않도록 고정 */
     #room-screen {
       display: none;
-      flex: 1;
       flex-direction: column;
       width: 100%;
-      height: 100%;
-      max-height: 100vh;
-      min-height: 0;
+      height: 100dvh;
+      max-height: 100dvh;
       overflow: hidden;
     }
     header.room-header {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
@@ -263,15 +261,16 @@
     .room-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .workspace {
-      display: flex;
-      flex: 1;
-      height: 100%;
+      flex: 1 1 0;
+      height: 0;
       min-height: 0;
+      display: flex;
       overflow: hidden;
     }
 
     .board-area {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       height: 100%;
       min-height: 0;
       display: flex;
@@ -426,10 +425,10 @@
       width: 100%;
     }
 
-    /* 채팅 영역: 고정 높이 안에서 내부만 독립 스크롤 */
+    /* 채팅 영역: 고정 높이 내부에서만 스크롤 */
     .chat-area {
+      flex: 0 0 360px;
       width: 360px;
-      flex-shrink: 0;
       height: 100%;
       max-height: 100%;
       min-height: 0;
@@ -440,7 +439,7 @@
       overflow: hidden;
     }
     .chat-header {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
@@ -451,6 +450,7 @@
     }
     .chat-messages {
       flex: 1 1 0;
+      height: 0;
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
@@ -497,7 +497,14 @@
       display: flex;
       gap: 8px;
     }
-    .chat-input-box input { flex: 1; min-width: 0; }
+    .chat-input-box {
+      flex: 0 0 auto;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      gap: 8px;
+    }
 
     @media (max-width: 900px) {
       #room-screen { height: auto; max-height: none; min-height: 100vh; overflow: visible; }
