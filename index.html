@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>온라인 타로 상담실</title>
+  <title>타로 상담실</title>
   <style>
     :root {
       --bg-dark: #0f111a;
@@ -27,7 +27,6 @@
       flex-direction: column;
     }
 
-    /* 유틸리티 & 버튼 */
     button {
       cursor: pointer;
       border: none;
@@ -56,10 +55,10 @@
       font-size: 14px;
     }
 
-    /* 초기 로비 화면 */
+    /* 로비 화면 */
     #lobby-screen {
-      max-width: 520px;
-      margin: 60px auto;
+      max-width: 480px;
+      margin: 70px auto;
       padding: 28px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -68,15 +67,14 @@
     }
     .lobby-title { text-align: center; margin-bottom: 24px; }
     .lobby-title h1 { font-size: 24px; margin-bottom: 8px; color: var(--accent-gold); }
-    .lobby-title p { font-size: 14px; color: var(--text-sub); }
+    .lobby-title p { font-size: 13.5px; color: var(--text-sub); line-height: 1.5; }
     .lobby-box {
       background: rgba(0,0,0,0.25);
       padding: 20px;
       border-radius: 12px;
-      margin-bottom: 16px;
       border: 1px solid var(--border);
     }
-    .lobby-box h3 { font-size: 16px; margin-bottom: 12px; }
+    .lobby-box h3 { font-size: 16px; margin-bottom: 10px; }
     .row-gap { display: flex; gap: 8px; margin-top: 10px; }
     .row-gap input { flex: 1; }
 
@@ -121,7 +119,7 @@
       line-height: 1.6;
     }
 
-    /* 메인 상담실 레이아웃 */
+    /* 메인 상담실 */
     #room-screen {
       display: none;
       flex: 1;
@@ -139,7 +137,7 @@
       align-items: center;
       gap: 10px;
     }
-    .room-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .room-info { display: flex; align-items: center; gap: 10px; font-size: 14px; flex-wrap: wrap; }
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -150,13 +148,8 @@
     .badge-client { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #60a5fa; }
     .room-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .workspace {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
 
-    /* 좌측: 타로 보드 영역 */
     .board-area {
       flex: 1;
       display: flex;
@@ -167,7 +160,6 @@
       background: radial-gradient(circle at center, #181c2e 0%, #0d0f17 100%);
     }
 
-    /* 78장 카드 선택 덱 영역 */
     .deck-drawer {
       background: rgba(25, 28, 43, 0.9);
       border: 1px solid var(--border);
@@ -180,6 +172,8 @@
       align-items: center;
       margin-bottom: 10px;
       font-size: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .deck-fan {
       display: flex;
@@ -207,15 +201,9 @@
       border-color: var(--accent-gold);
       z-index: 2;
     }
-    .deck-card-back.picked {
-      opacity: 0.15;
-      pointer-events: none;
-    }
-    .deck-card-back.disabled {
-      cursor: default;
-    }
+    .deck-card-back.picked { opacity: 0.15; pointer-events: none; }
+    .deck-card-back.disabled { cursor: default; }
 
-    /* 스프레드 배치 보드 */
     .spread-container {
       flex: 1;
       display: flex;
@@ -225,13 +213,10 @@
       gap: 24px;
       padding-bottom: 40px;
     }
-    .spread-title-bar {
-      text-align: center;
-    }
+    .spread-title-bar { text-align: center; }
     .spread-title-bar h2 { font-size: 18px; color: var(--accent-gold); }
     .spread-title-bar p { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
 
-    /* 스프레드 그리드 캔버스 (겹침/잘림 방지) */
     .spread-grid {
       position: relative;
       display: grid;
@@ -285,9 +270,7 @@
       object-fit: cover;
       border-radius: 6px;
     }
-    .card-frame.reversed img {
-      transform: rotate(180deg);
-    }
+    .card-frame.reversed img { transform: rotate(180deg); }
     .card-name-tag {
       font-size: 11px;
       font-weight: 600;
@@ -295,17 +278,11 @@
       text-align: center;
       min-height: 16px;
     }
-
-    /* 켈틱 크로스 2번 카드 가로 겹침 표현 (가독성 확보) */
-    .celtic-cross-overlay {
-      position: relative;
-    }
     .card-frame.crossed {
       transform: rotate(90deg) scale(0.86);
       box-shadow: 0 4px 16px rgba(0,0,0,0.8);
     }
 
-    /* 추가 카드 전용 하단 영역 (절대 기존 스프레드를 가리지 않고 잘리지 않음) */
     .extra-cards-section {
       width: 100%;
       max-width: 960px;
@@ -326,7 +303,6 @@
       width: 100%;
     }
 
-    /* 우측: 실시간 채팅 영역 */
     .chat-area {
       width: 340px;
       background: var(--bg-panel);
@@ -339,8 +315,6 @@
       border-bottom: 1px solid var(--border);
       font-size: 14px;
       font-weight: 700;
-      display: flex;
-      justify-content: space-between;
     }
     .chat-messages {
       flex: 1;
@@ -378,12 +352,7 @@
       border-radius: 999px;
       text-align: center;
     }
-    .msg-sender {
-      font-size: 11px;
-      opacity: 0.75;
-      margin-bottom: 3px;
-      display: block;
-    }
+    .msg-sender { font-size: 11px; opacity: 0.75; margin-bottom: 3px; display: block; }
     .chat-input-box {
       padding: 12px;
       border-top: 1px solid var(--border);
@@ -392,7 +361,6 @@
     }
     .chat-input-box input { flex: 1; }
 
-    /* 반응형 (모바일 세로 화면 대응) */
     @media (max-width: 900px) {
       #room-screen { height: auto; min-height: 100vh; overflow: visible; }
       .workspace { flex-direction: column; overflow: visible; }
@@ -404,18 +372,18 @@
 </head>
 <body>
 
-  <!-- 1. 초기 로비 화면 -->
+  <!-- 로비 화면 (접속 URL 파라미터에 따라 상담사/내담자 화면 분리) -->
   <div id="lobby-screen">
     <div class="lobby-title">
-      <h1>온라인 타로 상담실</h1>
-      <p>질문자의 선택과 흐름 속 가능성을 비추는 나침반</p>
+      <h1 id="lobby-main-title">타로 상담실</h1>
+      <p id="lobby-sub-title">공유받은 방 코드를 입력하여 입장해 주세요.</p>
     </div>
 
-    <!-- 상담사(타로마스터) 영역 -->
-    <div class="lobby-box">
-      <h3>🔮 타로 마스터 (상담사)</h3>
+    <!-- 상담사 전용 로비 (?role=master 일 때만 노출) -->
+    <div id="master-lobby-box" class="lobby-box" style="display:none;">
+      <h3>🔮 타로 마스터 전용 메뉴</h3>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">
-        새로운 상담방을 개설하고 내담자에게 방 코드를 공유합니다.
+        상담방을 개설하고 내담자에게 전용 입장 링크와 코드를 전달합니다.
       </p>
       <div class="row-gap">
         <button id="btn-create-room" class="btn-gold" style="flex:1;">새 상담방 만들기</button>
@@ -423,37 +391,37 @@
       </div>
     </div>
 
-    <!-- 내담자 영역 -->
-    <div class="lobby-box">
-      <h3>✨ 타로방 입장</h3>
+    <!-- 내담자 전용 로비 (기본 화면) -->
+    <div id="client-lobby-box" class="lobby-box">
+      <h3>✨ 내담자 입장</h3>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">
-        전달받은 6자리 방 코드를 입력하세요.
+        상담사에게 안내받은 6자리 방 코드를 입력하세요.
       </p>
       <div class="row-gap">
-        <input type="text" id="input-room-code" placeholder="방 코드 입력 (예: A7K9P2)" maxlength="6" style="text-transform:uppercase;" />
+        <input type="text" id="input-room-code" placeholder="방 코드 6자리 입력" maxlength="6" style="text-transform:uppercase;" />
         <button id="btn-join-room" class="btn-primary">입장하기</button>
       </div>
     </div>
   </div>
 
-  <!-- 상담사 전용 영구 로그 확인 모달 -->
+  <!-- 상담사 전용 로그 모달 -->
   <div id="log-modal" class="modal-backdrop">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>📜 상담사 전용 타로 결과 로그 (폐쇄된 방 기록)</h3>
+        <h3>📜 상담사 전용 타로 결과 로그</h3>
         <button id="btn-close-logs" class="btn-outline" style="padding:6px 12px;">닫기</button>
       </div>
       <div id="log-list-container" class="log-list"></div>
     </div>
   </div>
 
-  <!-- 2. 메인 실시간 상담실 화면 -->
+  <!-- 메인 상담실 -->
   <div id="room-screen">
     <header class="room-header">
       <div class="room-info">
         <span id="role-badge" class="badge"></span>
         <span>방 코드: <strong id="display-room-code" style="color:var(--accent-gold); font-size:16px; letter-spacing:1px;"></strong></span>
-        <button id="btn-copy-invite" class="btn-outline" style="padding:5px 10px; font-size:12px;">링크+코드 복사</button>
+        <button id="btn-copy-invite" class="btn-outline" style="padding:5px 10px; font-size:12px; display:none;">내담자 링크 복사</button>
       </div>
 
       <!-- 상담사 전용 컨트롤 바 -->
@@ -476,9 +444,7 @@
     </header>
 
     <div class="workspace">
-      <!-- 좌측: 카드 선택 덱 & 스프레드 테이블 -->
       <main class="board-area">
-        <!-- 78장 뒷면 카드 선택 영역 -->
         <section class="deck-drawer">
           <div class="deck-header">
             <span id="deck-guide-text" style="color:var(--accent-gold); font-weight:600;">
@@ -489,7 +455,6 @@
           <div id="deck-fan" class="deck-fan"></div>
         </section>
 
-        <!-- 스프레드 배치 영역 -->
         <section class="spread-container">
           <div class="spread-title-bar">
             <h2 id="current-spread-name">대기 중</h2>
@@ -498,7 +463,6 @@
 
           <div id="spread-grid" class="spread-grid"></div>
 
-          <!-- [카드 추가 펼치기] 전용 하단 영역 -->
           <div id="extra-cards-section" class="extra-cards-section">
             <div style="font-size:13px; color:var(--accent-gold); font-weight:700;">✨ 추가 조언 카드</div>
             <div id="extra-cards-row" class="extra-cards-row"></div>
@@ -506,7 +470,6 @@
         </section>
       </main>
 
-      <!-- 우측: 실시간 채팅창 -->
       <aside class="chat-area">
         <div class="chat-header">
           <span>💬 실시간 상담 채팅</span>
@@ -520,13 +483,12 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (Compat 버전으로 단일 HTML에서 즉시 동작) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
     // =========================================================================
-    // 1. [필수] 여기에 본인의 Firebase 설정값을 붙여넣으세요
+    // 1. Firebase 설정
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCP-bTzcT479_GBu4GKKpW3XerVvH2T-Xg",
@@ -537,14 +499,32 @@
       appId: "1:579202951964:web:cb53b199b1b8c47b59a8d9"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+    let db = null;
+    let isFirebaseReady = false;
+    try {
+      if (!firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_")) {
+        console.warn("Firebase 설정값이 아직 입력되지 않았습니다.");
+      } else {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        isFirebaseReady = true;
+      }
+    } catch (err) {
+      alert("Firebase 초기화 오류: " + err.message);
+    }
+
+    function ensureDbReady() {
+      if (!isFirebaseReady || !db) {
+        alert("Firebase 설정(apiKey, projectId 등)이 아직 입력되지 않았습니다.\nindex.html 상단의 firebaseConfig를 본인 프로젝트 값으로 수정해 주세요.");
+        return false;
+      }
+      return true;
+    }
 
     // =========================================================================
-    // 2. 78장 타로 카드 데이터 (720px 폴더 내 정확한 파일명 매핑)
+    // 2. 78장 타로 카드 데이터
     // =========================================================================
     const TAROT_DECK = [
-      // 메이저 아르카나 22장
       { file: "00_Fool.jpg", name: "0. 바보 (The Fool)" },
       { file: "01_Magician.jpg", name: "1. 마법사 (The Magician)" },
       { file: "02_High_Priestess.jpg", name: "2. 여사제 (The High Priestess)" },
@@ -567,25 +547,21 @@
       { file: "19_Sun.jpg", name: "19. 태양 (The Sun)" },
       { file: "20_Judgement.jpg", name: "20. 심판 (Judgement)" },
       { file: "21_World.jpg", name: "21. 세계 (The World)" },
-      // 마이너 - 컵 (Cups)
       ...Array.from({ length: 14 }, (_, i) => {
         const n = String(i + 1).padStart(2, '0');
         const names = ["에이스", "2", "3", "4", "5", "6", "7", "8", "9", "10", "시종(Page)", "기사(Knight)", "여왕(Queen)", "왕(King)"];
         return { file: `Cups${n}.jpg`, name: `컵 ${names[i]}` };
       }),
-      // 마이너 - 펜타클 (Pents)
       ...Array.from({ length: 14 }, (_, i) => {
         const n = String(i + 1).padStart(2, '0');
         const names = ["에이스", "2", "3", "4", "5", "6", "7", "8", "9", "10", "시종(Page)", "기사(Knight)", "여왕(Queen)", "왕(King)"];
         return { file: `Pents${n}.jpg`, name: `펜타클 ${names[i]}` };
       }),
-      // 마이너 - 소드 (Swords)
       ...Array.from({ length: 14 }, (_, i) => {
         const n = String(i + 1).padStart(2, '0');
         const names = ["에이스", "2", "3", "4", "5", "6", "7", "8", "9", "10", "시종(Page)", "기사(Knight)", "여왕(Queen)", "왕(King)"];
         return { file: `Swords${n}.jpg`, name: `소드 ${names[i]}` };
       }),
-      // 마이너 - 완드 (Wands)
       ...Array.from({ length: 14 }, (_, i) => {
         const n = String(i + 1).padStart(2, '0');
         const names = ["에이스", "2", "3", "4", "5", "6", "7", "8", "9", "10", "시종(Page)", "기사(Knight)", "여왕(Queen)", "왕(King)"];
@@ -594,7 +570,7 @@
     ];
 
     // =========================================================================
-    // 3. 6가지 스프레드 좌표 및 의미 정의
+    // 3. 6가지 스프레드 정의
     // =========================================================================
     const SPREADS = {
       celtic: {
@@ -658,9 +634,9 @@
         desc: "흐름을 나타내는 3장과 방향을 잡아주는 조언 카드 1장을 확인합니다.",
         cols: 5,
         slots: [
-          { idx: 1, label: "1. 흐름 ① (과거/초반)", col: 1, row: 1 },
-          { idx: 2, label: "2. 흐름 ② (현재/중반)", col: 2, row: 1 },
-          { idx: 3, label: "3. 흐름 ③ (미래/후반)", col: 3, row: 1 },
+          { idx: 1, label: "1. 흐름 ①", col: 1, row: 1 },
+          { idx: 2, label: "2. 흐름 ②", col: 2, row: 1 },
+          { idx: 3, label: "3. 흐름 ③", col: 3, row: 1 },
           { idx: 4, label: "4. 조언 카드", col: 5, row: 1 }
         ]
       },
@@ -689,9 +665,28 @@
     };
 
     // =========================================================================
-    // 4. 전역 상태 변수
+    // 4. URL 파라미터 기반 화면 분리 (?role=master vs 내담자 전용)
     // =========================================================================
-    let currentRole = null; // 'master' | 'client'
+    const urlParams = new URLSearchParams(window.location.search);
+    const isMasterEntry = urlParams.get('role') === 'master';
+    const roomParam = urlParams.get('room');
+
+    if (isMasterEntry) {
+      document.getElementById('lobby-main-title').textContent = "타로 마스터 전용 스튜디오";
+      document.getElementById('lobby-sub-title').textContent = "상담방을 생성하고 내담자에게 전용 링크를 공유하세요.";
+      document.getElementById('master-lobby-box').style.display = 'block';
+      document.getElementById('client-lobby-box').style.display = 'none';
+    } else {
+      document.getElementById('lobby-main-title').textContent = "온라인 타로 상담실";
+      document.getElementById('lobby-sub-title').textContent = "상담사에게 전달받은 6자리 방 코드를 입력해 입장하세요.";
+      document.getElementById('master-lobby-box').style.display = 'none';
+      document.getElementById('client-lobby-box').style.display = 'block';
+      if (roomParam) {
+        document.getElementById('input-room-code').value = roomParam.toUpperCase();
+      }
+    }
+
+    let currentRole = null;
     let currentRoomId = null;
     let roomUnsubscribe = null;
     let chatUnsubscribe = null;
@@ -702,13 +697,6 @@
       "타로는 정해진 운명이 아니라 현재 흐름 속 '가능성'을 보는 도구입니다. " +
       "질문자님의 선택과 행동에 따라 미래는 언제든 바뀔 수 있으니, 오늘 리딩은 방향을 잡는 나침반처럼 가볍게 참고해 주세요.";
 
-    // URL 파라미터에 ?room=XXXXXX 가 있으면 자동 입력
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('room')) {
-      document.getElementById('input-room-code').value = urlParams.get('room').toUpperCase();
-    }
-
-    // 피셔-예이츠 셔플
     function shuffleDeck(useReversed) {
       const indices = Array.from({ length: TAROT_DECK.length }, (_, i) => i);
       for (let i = indices.length - 1; i > 0; i--) {
@@ -729,39 +717,63 @@
     }
 
     // =========================================================================
-    // 5. 방 생성 / 입장 / 영구 폐쇄 및 로그 기록
+    // 5. 방 생성 / 입장 / 영구 폐쇄 / 로그 조회
     // =========================================================================
     document.getElementById('btn-create-room').addEventListener('click', async () => {
-      const roomCode = generateRoomCode();
-      const roomRef = db.collection('tarot_rooms').doc(roomCode);
+      if (!ensureDbReady()) return;
+      const btn = document.getElementById('btn-create-room');
+      btn.disabled = true;
+      btn.textContent = "방 생성 중...";
 
-      await roomRef.set({
-        status: 'active',
-        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-        spreadKey: null,
-        deck: shuffleDeck(true),
-        pickedSlots: [], // { deckPos, cardIdx, reversed }
-        extraCards: []   // { cardIdx, reversed }
-      });
+      try {
+        const roomCode = generateRoomCode();
+        const roomRef = db.collection('tarot_rooms').doc(roomCode);
 
-      await roomRef.collection('messages').add({
-        sender: 'system',
-        text: OPENING_MENT,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+        await roomRef.set({
+          status: 'active',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          spreadKey: null,
+          deck: shuffleDeck(true),
+          pickedSlots: [],
+          extraCards: []
+        });
 
-      enterRoom(roomCode, 'master');
+        await roomRef.collection('messages').add({
+          sender: 'system',
+          text: OPENING_MENT,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        enterRoom(roomCode, 'master');
+      } catch (err) {
+        alert("상담방 생성 실패:\n" + err.message + "\n\nFirebase Firestore 데이터베이스 생성 및 규칙(allow read, write: if true)을 확인해 주세요.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "새 상담방 만들기";
+      }
     });
 
     document.getElementById('btn-join-room').addEventListener('click', async () => {
+      if (!ensureDbReady()) return;
       const code = document.getElementById('input-room-code').value.trim().toUpperCase();
       if (code.length < 4) return alert("방 코드를 정확히 입력해 주세요.");
 
-      const snap = await db.collection('tarot_rooms').doc(code).get();
-      if (!snap.exists || snap.data().status !== 'active') {
-        return alert("존재하지 않거나 이미 종료되어 폐쇄된 상담방입니다.");
+      const btn = document.getElementById('btn-join-room');
+      btn.disabled = true;
+      btn.textContent = "입장 중...";
+
+      try {
+        const snap = await db.collection('tarot_rooms').doc(code).get();
+        if (!snap.exists || snap.data().status !== 'active') {
+          return alert("존재하지 않거나 이미 종료되어 폐쇄된 상담방입니다.");
+        }
+        enterRoom(code, 'client');
+      } catch (err) {
+        alert("입장 실패:\n" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "입장하기";
       }
-      enterRoom(code, 'client');
     });
 
     function enterRoom(roomCode, role) {
@@ -777,65 +789,71 @@
         badge.textContent = "🔮 타로 마스터";
         badge.className = "badge badge-master";
         document.getElementById('master-controls').style.display = 'flex';
+        document.getElementById('btn-copy-invite').style.display = 'inline-block';
       } else {
         badge.textContent = "✨ 내담자";
         badge.className = "badge badge-client";
         document.getElementById('master-controls').style.display = 'none';
+        document.getElementById('btn-copy-invite').style.display = 'none';
       }
 
       subscribeRoom(roomCode);
       subscribeChat(roomCode);
     }
 
-    // 초대 링크 + 코드 복사
+    // 내담자 전용 링크 + 방 코드 복사
     document.getElementById('btn-copy-invite').addEventListener('click', () => {
-      const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomId}`;
-      const copyText = `[온라인 타로 상담실 입장 안내]\n접속 링크: ${shareUrl}\n방 코드: ${currentRoomId}`;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const clientUrl = `${baseUrl}?role=client&room=${currentRoomId}`;
+      const copyText = `[온라인 타로 상담실 입장 안내]\n입장 링크: ${clientUrl}\n방 코드: ${currentRoomId}`;
       navigator.clipboard.writeText(copyText).then(() => {
-        alert("상담실 링크와 방 코드가 복사되었습니다. 채팅창에 붙여넣어 공유하세요!");
+        alert("내담자 전용 링크와 방 코드가 복사되었습니다!");
+      }).catch(() => {
+        prompt("아래 내용을 복사해 내담자에게 전달하세요:", copyText);
       });
     });
 
     // 상담 종료 (방 영구 폐쇄 + 상담사 전용 로그 저장)
     document.getElementById('btn-close-room').addEventListener('click', async () => {
-      if (currentRole !== 'master') return;
-      if (!confirm("상담을 종료하고 방을 영구 폐쇄하시겠습니까?\n내담자는 즉시 퇴장되며 타로 결과는 상담사 전용 로그에 보관됩니다.")) return;
+      if (currentRole !== 'master' || !ensureDbReady()) return;
+      if (!confirm("상담을 종료하고 방을 영구 폐쇄하시겠습니까?\n내담자는 즉시 퇴장되며 결과는 상담사 전용 로그에 저장됩니다.")) return;
 
-      const roomRef = db.collection('tarot_rooms').doc(currentRoomId);
+      try {
+        const roomRef = db.collection('tarot_rooms').doc(currentRoomId);
 
-      // 1) 상담사 전용 로그 컬렉션에 결과 영구 보존
-      if (latestRoomData && latestRoomData.spreadKey) {
-        const spreadInfo = SPREADS[latestRoomData.spreadKey];
-        const summaryCards = (latestRoomData.pickedSlots || []).map((p, idx) => {
-          const cardObj = TAROT_DECK[p.cardIdx];
-          const slotLabel = spreadInfo.slots[idx]?.label || `${idx + 1}번`;
-          return `${slotLabel}: ${cardObj.name}${p.reversed ? ' (역방향)' : ''}`;
-        });
-        const extraSummary = (latestRoomData.extraCards || []).map((e, idx) => {
-          const cardObj = TAROT_DECK[e.cardIdx];
-          return `추가카드 ${idx + 1}: ${cardObj.name}${e.reversed ? ' (역방향)' : ''}`;
-        });
+        if (latestRoomData && latestRoomData.spreadKey) {
+          const spreadInfo = SPREADS[latestRoomData.spreadKey];
+          const summaryCards = (latestRoomData.pickedSlots || []).map((p, idx) => {
+            const cardObj = TAROT_DECK[p.cardIdx];
+            const slotLabel = spreadInfo.slots[idx]?.label || `${idx + 1}번`;
+            return `${slotLabel}: ${cardObj.name}${p.reversed ? ' (역방향)' : ''}`;
+          });
+          const extraSummary = (latestRoomData.extraCards || []).map((e, idx) => {
+            const cardObj = TAROT_DECK[e.cardIdx];
+            return `추가카드 ${idx + 1}: ${cardObj.name}${e.reversed ? ' (역방향)' : ''}`;
+          });
 
-        await db.collection('master_tarot_logs').add({
-          roomCode: currentRoomId,
-          closedAt: new Date().toLocaleString('ko-KR'),
-          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-          spreadTitle: spreadInfo.title,
-          cards: [...summaryCards, ...extraSummary]
-        });
+          await db.collection('master_tarot_logs').add({
+            roomCode: currentRoomId,
+            closedAt: new Date().toLocaleString('ko-KR'),
+            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+            spreadTitle: spreadInfo.title,
+            cards: [...summaryCards, ...extraSummary]
+          });
+        }
+
+        await roomRef.update({ status: 'closed' });
+
+        const msgs = await roomRef.collection('messages').get();
+        const batch = db.batch();
+        msgs.forEach(doc => batch.delete(doc.ref));
+        batch.delete(roomRef);
+        await batch.commit();
+
+        cleanupAndExit("상담이 종료되어 방이 영구 폐쇄되었습니다. 결과는 상담사 로그에 저장되었습니다.");
+      } catch (err) {
+        alert("방 종료 처리 중 오류:\n" + err.message);
       }
-
-      // 2) 상태를 closed로 전환하여 내담자 자동 퇴장 트리거 후 문서 삭제
-      await roomRef.update({ status: 'closed' });
-
-      // 하위 메시지 삭제 후 방 문서 영구 삭제
-      const msgs = await roomRef.collection('messages').get();
-      const batch = db.batch();
-      msgs.forEach(doc => batch.delete(doc.ref));
-      batch.delete(roomRef);
-      await batch.commit();
-
-      cleanupAndExit("상담이 종료되어 방이 영구 폐쇄되었습니다. 결과는 상담사 로그에 저장되었습니다.");
     });
 
     function cleanupAndExit(alertMsg) {
@@ -851,32 +869,36 @@
       if (alertMsg) alert(alertMsg);
     }
 
-    // 상담사 전용 로그 모달 조회
     document.getElementById('btn-open-logs').addEventListener('click', async () => {
+      if (!ensureDbReady()) return;
       const modal = document.getElementById('log-modal');
       const container = document.getElementById('log-list-container');
       container.innerHTML = "<p style='color:var(--text-sub);'>기록을 불러오는 중...</p>";
       modal.classList.add('active');
 
-      const snap = await db.collection('master_tarot_logs').orderBy('timestamp', 'desc').limit(30).get();
-      if (snap.empty) {
-        container.innerHTML = "<p style='color:var(--text-sub);'>저장된 상담 기록이 아직 없습니다.</p>";
-        return;
+      try {
+        const snap = await db.collection('master_tarot_logs').orderBy('timestamp', 'desc').limit(30).get();
+        if (snap.empty) {
+          container.innerHTML = "<p style='color:var(--text-sub);'>저장된 상담 기록이 아직 없습니다.</p>";
+          return;
+        }
+        container.innerHTML = "";
+        snap.forEach(doc => {
+          const d = doc.data();
+          const div = document.createElement('div');
+          div.className = 'log-item';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; color:var(--accent-gold); font-weight:700; margin-bottom:6px;">
+              <span>[${d.spreadTitle}] (방 코드: ${d.roomCode})</span>
+              <span style="font-size:12px; color:var(--text-sub);">${d.closedAt || ''}</span>
+            </div>
+            <div>${(d.cards || []).join(' / ')}</div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (err) {
+        container.innerHTML = `<p style="color:#f87171;">로그 조회 오류: ${err.message}</p>`;
       }
-      container.innerHTML = "";
-      snap.forEach(doc => {
-        const d = doc.data();
-        const div = document.createElement('div');
-        div.className = 'log-item';
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; color:var(--accent-gold); font-weight:700; margin-bottom:6px;">
-            <span>[${d.spreadTitle}] (방 코드: ${d.roomCode})</span>
-            <span style="font-size:12px; color:var(--text-sub);">${d.closedAt || ''}</span>
-          </div>
-          <div>${(d.cards || []).join(' / ')}</div>
-        `;
-        container.appendChild(div);
-      });
     });
 
     document.getElementById('btn-close-logs').addEventListener('click', () => {
@@ -884,32 +906,34 @@
     });
 
     // =========================================================================
-    // 6. 스프레드 세팅, 내담자 카드 선택, [카드 추가 펼치기]
+    // 6. 스프레드 세팅, 카드 선택, [카드 추가 펼치기]
     // =========================================================================
     document.getElementById('btn-start-spread').addEventListener('click', async () => {
-      if (currentRole !== 'master') return;
+      if (currentRole !== 'master' || !ensureDbReady()) return;
       const spreadKey = document.getElementById('select-spread').value;
       const useReversed = document.getElementById('chk-reversed').checked;
 
-      const roomRef = db.collection('tarot_rooms').doc(currentRoomId);
-      await roomRef.update({
-        spreadKey,
-        deck: shuffleDeck(useReversed),
-        pickedSlots: [],
-        extraCards: []
-      });
+      try {
+        const roomRef = db.collection('tarot_rooms').doc(currentRoomId);
+        await roomRef.update({
+          spreadKey,
+          deck: shuffleDeck(useReversed),
+          pickedSlots: [],
+          extraCards: []
+        });
 
-      await roomRef.collection('messages').add({
-        sender: 'system',
-        text: `🔮 [${SPREADS[spreadKey].title}] 스프레드가 준비되었습니다. 내담자님, 위의 뒷면 카드 중 끌리는 카드를 차례대로 터치해 주세요.`,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+        await roomRef.collection('messages').add({
+          sender: 'system',
+          text: `🔮 [${SPREADS[spreadKey].title}] 스프레드가 시작되었습니다. 내담자님, 위의 뒷면 카드 중 끌리는 카드를 차례대로 터치해 주세요.`,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        alert("스프레드 시작 오류:\n" + err.message);
+      }
     });
 
-    // 내담자(또는 필요 시 상담사)가 78장 중 한 장을 클릭했을 때
     async function handlePickCard(deckPos) {
-      if (isPickingLock || !latestRoomData || !latestRoomData.spreadKey) return;
-      // 내담자 전용 선택 원칙 (단, 내담자가 기기 조작이 어려울 때를 대비해 상담사도 보조 클릭 가능하게 하려면 아래 줄 주석 처리 가능)
+      if (isPickingLock || !latestRoomData || !latestRoomData.spreadKey || !ensureDbReady()) return;
       if (currentRole !== 'client') {
         alert("내담자가 직접 카드를 터치하여 고르는 단계입니다.");
         return;
@@ -930,14 +954,15 @@
         await db.collection('tarot_rooms').doc(currentRoomId).update({
           pickedSlots: nextPicked
         });
+      } catch (err) {
+        alert("카드 선택 오류:\n" + err.message);
       } finally {
         isPickingLock = false;
       }
     }
 
-    // [카드 추가 펼치기] 버튼: 기존 깔린 카드 외 랜덤으로 하단에 1장씩 추가
     document.getElementById('btn-extra-card').addEventListener('click', async () => {
-      if (currentRole !== 'master' || !latestRoomData || !latestRoomData.spreadKey) return;
+      if (currentRole !== 'master' || !latestRoomData || !latestRoomData.spreadKey || !ensureDbReady()) return;
 
       const usedCardIndices = new Set([
         ...(latestRoomData.pickedSlots || []).map(p => p.cardIdx),
@@ -950,13 +975,17 @@
       const randomPick = remaining[Math.floor(Math.random() * remaining.length)];
       const nextExtras = [...(latestRoomData.extraCards || []), randomPick];
 
-      await db.collection('tarot_rooms').doc(currentRoomId).update({
-        extraCards: nextExtras
-      });
+      try {
+        await db.collection('tarot_rooms').doc(currentRoomId).update({
+          extraCards: nextExtras
+        });
+      } catch (err) {
+        alert("추가 카드 펼치기 오류:\n" + err.message);
+      }
     });
 
     // =========================================================================
-    // 7. 실시간 Firestore 구독 및 화면 렌더링
+    // 7. 실시간 구독 및 렌더링
     // =========================================================================
     function subscribeRoom(roomCode) {
       roomUnsubscribe = db.collection('tarot_rooms').doc(roomCode).onSnapshot(snap => {
@@ -966,10 +995,8 @@
           }
           return;
         }
-
-        const data = snap.data();
-        latestRoomData = data;
-        renderBoard(data);
+        latestRoomData = snap.data();
+        renderBoard(latestRoomData);
       });
     }
 
@@ -996,8 +1023,6 @@
       document.getElementById('current-spread-name').textContent = spread.title;
       document.getElementById('current-spread-desc').textContent = spread.desc;
       pickCounter.textContent = `${picked.length} / ${totalNeeded}장 선택됨`;
-
-      // 모든 카드가 선택된 이후 [카드 추가 펼치기] 버튼 활성화
       btnExtra.disabled = !isComplete;
 
       if (isComplete) {
@@ -1008,7 +1033,6 @@
           : `⏳ 내담자가 카드를 선택하고 있습니다... (${picked.length}/${totalNeeded}장)`;
       }
 
-      // 1) 78장 뒷면 카드 덱 렌더링
       const pickedPositions = new Set(picked.map(p => p.deckPos));
       deckFan.innerHTML = "";
       for (let i = 0; i < 78; i++) {
@@ -1016,12 +1040,10 @@
         cardEl.className = 'deck-card-back';
         if (pickedPositions.has(i)) cardEl.classList.add('picked');
         if (isComplete || currentRole !== 'client') cardEl.classList.add('disabled');
-        cardEl.title = `${i + 1}번째 카드`;
         cardEl.addEventListener('click', () => handlePickCard(i));
         deckFan.appendChild(cardEl);
       }
 
-      // 2) 스프레드 슬롯 좌표 배치 렌더링
       spreadGrid.style.gridTemplateColumns = `repeat(${spread.cols}, minmax(84px, 118px))`;
       spreadGrid.innerHTML = "";
 
@@ -1030,8 +1052,6 @@
         slotDiv.className = 'card-slot';
         slotDiv.style.gridColumn = slot.col;
         slotDiv.style.gridRow = slot.row;
-
-        // 켈틱 크로스 2번 카드가 1번 카드 위에 겹치도록 처리
         if (slot.crossed) {
           slotDiv.style.zIndex = 3;
           slotDiv.style.marginTop = "22px";
@@ -1065,7 +1085,6 @@
         spreadGrid.appendChild(slotDiv);
       });
 
-      // 3) [카드 추가 펼치기] 하단 별도 영역 렌더링 (가려짐 및 잘림 방지)
       const extraSection = document.getElementById('extra-cards-section');
       const extraRow = document.getElementById('extra-cards-row');
       if (extras.length > 0) {
@@ -1091,7 +1110,7 @@
     }
 
     // =========================================================================
-    // 8. 실시간 채팅 송수신
+    // 8. 실시간 채팅
     // =========================================================================
     function subscribeChat(roomCode) {
       const chatBox = document.getElementById('chat-messages');
@@ -1118,16 +1137,21 @@
 
     document.getElementById('chat-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!ensureDbReady()) return;
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text || !currentRoomId) return;
 
       input.value = "";
-      await db.collection('tarot_rooms').doc(currentRoomId).collection('messages').add({
-        sender: currentRole,
-        text,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      try {
+        await db.collection('tarot_rooms').doc(currentRoomId).collection('messages').add({
+          sender: currentRole,
+          text,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        alert("메시지 전송 실패:\n" + err.message);
+      }
     });
 
     function escapeHtml(str) {
